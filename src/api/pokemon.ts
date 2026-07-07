@@ -1,14 +1,11 @@
-import type { PokemonListResponse, PokemonDetail } from "../types/pokemon";
+import type { PokemonListItem, PokemonListResponse, PokemonDetail } from "../types/pokemon";
 
-export async function fetchPokemonList(
-  offset: number,
-  limit: number,
-): Promise<PokemonListResponse> {
+export async function fetchAllPokemonNames(): Promise<PokemonListItem[]> {
   const res = await fetch(
-    `https://pokeapi.co/api/v2/pokemon?offset=${offset}&limit=${limit}`,
+    "https://pokeapi.co/api/v2/pokemon?limit=100000&offset=0",
   );
-  const data = await res.json();
-  return data;
+  const data: PokemonListResponse = await res.json();
+  return data.results;
 }
 
 export async function fetchPokemonDetail(

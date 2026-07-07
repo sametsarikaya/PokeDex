@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { fetchPokemonList } from "../api/pokemon";
+import { fetchAllPokemonNames } from "../api/pokemon";
+import { useFilterStore } from "../store/filterStore";
 import PokemonCard from "./PokemonCard";
 import Pagination from "./Pagination";
 import Loading from "./Loading";
@@ -10,24 +11,33 @@ const PAGE_SIZE = 20;
 
 export default function PokemonGrid() {
   const [offset, setOffset] = useState(0);
+  const { search } = useFilterStore();
 
   const { data, isLoading, isError } = useQuery({
-    queryKey: ["pokemon-list", offset],
-    queryFn: () => fetchPokemonList(offset, PAGE_SIZE),
-    initialData: { count: 0, next: null, previous: null, results: [] },
+    queryKey: ["pokemon-all-names"],
+    queryFn: fetchAllPokemonNames,
   });
+
+  useEffect(() => {
+    setOffset(0);
+  }, [search]);
 
   if (isLoading) {
     return <Loading />;
   }
-  if (isError) {
+  if (isError || !data) {
     return <ErrorMessage />;
   }
+
+  const filtered = search
+    ? data.filter((item) => item.name.includes(search.toLowerCase()))
+    : data;
+  const page = filtered.slice(offset, offset + PAGE_SIZE);
 
   return (
     <div>
       <div className="pokemon-grid">
-        {data.results.map((item) => (
+        {page.map((item) => (
           <PokemonCard key={item.name} name={item.name} />
         ))}
       </div>
@@ -35,7 +45,7 @@ export default function PokemonGrid() {
       <Pagination
         offset={offset}
         pageSize={PAGE_SIZE}
-        hasNext={data.next !== null}
+        hasNext={offset + PAGE_SIZE < filtered.length}
         onOffsetChange={setOffset}
       />
     </div>

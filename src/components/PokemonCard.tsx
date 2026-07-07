@@ -16,18 +16,19 @@ export default function PokemonCard({ name }: PokemonCardProps) {
   if (isLoading) {
     return <Loading />;
   }
-  if (isError) {
+  if (isError || !data) {
     return <ErrorMessage />;
   }
+
   return (
     <div className="pokemon-card">
       <img
-        src={data?.sprites.other["official-artwork"].front_default}
-        alt={data?.name}
+        src={data.sprites.other["official-artwork"].front_default}
+        alt={data.name}
       />
-      <h2>{data?.name}</h2>
+      <h2>{data.name}</h2>
       <div className="types">
-        {data?.types.map((t) => (
+        {data.types.map((t) => (
           <span key={t.slot} className={`type-badge type-${t.type.name}`}>
             {t.type.name}
           </span>
