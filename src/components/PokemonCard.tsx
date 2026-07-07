@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { fetchPokemonDetail } from "../api/pokemon";
+import useFavoriteStore from "../store/favoriteStore";
 import Loading from "./Loading";
 import ErrorMessage from "./ErrorMessage";
 
@@ -12,6 +13,10 @@ export default function PokemonCard({ name }: PokemonCardProps) {
     queryKey: ["pokemon-detail", name],
     queryFn: () => fetchPokemonDetail(name),
   });
+  const isFavorite = useFavoriteStore((state) =>
+    state.favorites.includes(name),
+  );
+  const toggleFavorite = useFavoriteStore((state) => state.toggleFavorite);
 
   if (isLoading) {
     return <Loading />;
@@ -22,6 +27,14 @@ export default function PokemonCard({ name }: PokemonCardProps) {
 
   return (
     <div className="pokemon-card">
+      <button
+        className="favorite-toggle"
+        onClick={() => toggleFavorite(name)}
+        aria-pressed={isFavorite}
+        aria-label={isFavorite ? "Remove from favorites" : "Add to favorites"}
+      >
+        {isFavorite ? "★" : "☆"}
+      </button>
       <img
         src={data.sprites.other["official-artwork"].front_default}
         alt={data.name}

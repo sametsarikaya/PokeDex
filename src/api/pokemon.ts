@@ -1,4 +1,9 @@
-import type { PokemonListItem, PokemonListResponse, PokemonDetail } from "../types/pokemon";
+import type {
+  PokemonListItem,
+  PokemonListResponse,
+  PokemonTypeListResponse,
+  PokemonDetail,
+} from "../types/pokemon";
 
 export async function fetchAllPokemonNames(): Promise<PokemonListItem[]> {
   const res = await fetch(
@@ -13,4 +18,10 @@ export async function fetchPokemonDetail(
 ): Promise<PokemonDetail> {
   const res = await fetch(`https://pokeapi.co/api/v2/pokemon/${nameOrId}`);
   return res.json();
+}
+
+export async function fetchPokemonNamesByType(type: string): Promise<string[]> {
+  const res = await fetch(`https://pokeapi.co/api/v2/type/${type}`);
+  const data: PokemonTypeListResponse = await res.json();
+  return data.pokemon.map((entry) => entry.pokemon.name);
 }

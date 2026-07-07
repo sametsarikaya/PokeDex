@@ -26,6 +26,13 @@ export type PokemonStatSlot = {
   stat: { name: string; url: string };
 };
 
+export type PokemonTypeListResponse = {
+  pokemon: {
+    pokemon: { name: string; url: string };
+    slot: number;
+  }[];
+};
+
 export type PokemonDetail = {
   id: number;
   name: string;

@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
-import { useQuery } from "@tanstack/react-query";
-import { fetchAllPokemonNames } from "../api/pokemon";
-import { useFilterStore } from "../store/filterStore";
+import { useQueries, useQuery } from "@tanstack/react-query";
+import { fetchAllPokemonNames, fetchPokemonNamesByType } from "../api/pokemon";
+import useFilterStore from "../store/filterStore";
+import useFavoriteStore from "../store/favoriteStore";
 import PokemonCard from "./PokemonCard";
 import Pagination from "./Pagination";
 import Loading from "./Loading";
@@ -11,27 +12,48 @@ const PAGE_SIZE = 20;
 
 export default function PokemonGrid() {
   const [offset, setOffset] = useState(0);
-  const { search } = useFilterStore();
+  const { search, selectedTypes, favoritesOnly } = useFilterStore();
+  const favorites = useFavoriteStore((state) => state.favorites);
 
   const { data, isLoading, isError } = useQuery({
     queryKey: ["pokemon-all-names"],
     queryFn: fetchAllPokemonNames,
   });
 
+  const typeQueries = useQueries({
+    queries: selectedTypes.map((type) => ({
+      queryKey: ["pokemon-by-type", type],
+      queryFn: () => fetchPokemonNamesByType(type),
+    })),
+  });
+  const isTypeFilterLoading = typeQueries.some((q) => q.isLoading);
+
   useEffect(() => {
     setOffset(0);
-  }, [search]);
+  }, [search, selectedTypes, favoritesOnly]);
 
-  if (isLoading) {
+  if (isLoading || isTypeFilterLoading) {
     return <Loading />;
   }
   if (isError || !data) {
     return <ErrorMessage />;
   }
 
-  const filtered = search
+  let filtered = search
     ? data.filter((item) => item.name.includes(search.toLowerCase()))
     : data;
+
+  if (selectedTypes.length > 0) {
+    const typeNameLists = typeQueries.map((query) => query.data ?? []);
+    filtered = filtered.filter((item) =>
+      typeNameLists.every((names) => names.includes(item.name)),
+    );
+  }
+
+  if (favoritesOnly) {
+    filtered = filtered.filter((item) => favorites.includes(item.name));
+  }
+
   const page = filtered.slice(offset, offset + PAGE_SIZE);
 
   return (
