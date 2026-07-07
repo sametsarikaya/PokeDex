@@ -3,6 +3,8 @@ import { useQuery } from "@tanstack/react-query";
 import { fetchPokemonList } from "../api/pokemon";
 import PokemonCard from "./PokemonCard";
 import Pagination from "./Pagination";
+import Loading from "./Loading";
+import ErrorMessage from "./ErrorMessage";
 
 const PAGE_SIZE = 20;
 
@@ -15,8 +17,12 @@ export default function PokemonGrid() {
     initialData: { count: 0, next: null, previous: null, results: [] },
   });
 
-  if (isLoading) return <p>Loading...</p>;
-  if (isError) return <p>Error occurred</p>;
+  if (isLoading) {
+    return <Loading />;
+  }
+  if (isError) {
+    return <ErrorMessage />;
+  }
 
   return (
     <div>

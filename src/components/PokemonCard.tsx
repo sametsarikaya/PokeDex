@@ -1,5 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { fetchPokemonDetail } from "../api/pokemon";
+import Loading from "./Loading";
+import ErrorMessage from "./ErrorMessage";
 
 type PokemonCardProps = {
   name: string;
@@ -11,8 +13,12 @@ export default function PokemonCard({ name }: PokemonCardProps) {
     queryFn: () => fetchPokemonDetail(name),
   });
 
-  if (isLoading) return <div>Loading...</div>;
-  if (isError) return <div>Error occurred</div>;
+  if (isLoading) {
+    return <Loading />;
+  }
+  if (isError) {
+    return <ErrorMessage />;
+  }
   return (
     <div className="pokemon-card">
       <img
