@@ -5,7 +5,7 @@ type PokemonCardProps = {
   name: string;
 };
 
-export function PokemonCard({ name }: PokemonCardProps) {
+export default function PokemonCard({ name }: PokemonCardProps) {
   const { data, isLoading, isError } = useQuery({
     queryKey: ["pokemon-detail", name],
     queryFn: () => fetchPokemonDetail(name),
