@@ -24,21 +24,36 @@
 }
 
 .pokemon-card {
-  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--code-bg);
   border: 1px solid var(--border);
   border-radius: 16px;
-  padding: 8px;
+  padding: 12px;
   text-align: center;
 }
 
+.pokemon-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pokemon-name {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-h);
+  text-transform: capitalize;
+}
+
 .favorite-toggle {
-  position: absolute;
-  top: 8px;
-  right: 8px;
   background: none;
   border: none;
   padding: 0;
-  font-size: 20px;
+  font-size: 18px;
   line-height: 1;
   color: var(--accent);
   cursor: pointer;
@@ -49,8 +64,8 @@
   background-color: transparent;
   color: var(--text-h);
   border: 1px solid var(--border);
-  padding: 6px 12px;
-  margin-bottom: 16px;
+  padding: 4px 8px;
+  font-size: 12px;
   border-radius: 4px;
   cursor: pointer;
 }
@@ -59,21 +74,46 @@
   border-color: var(--accent);
 }
 
-.pokemon-card img {
+.pokemon-art {
+  position: relative;
   width: 100%;
   height: 100px;
+}
+.pokemon-art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
+  transition: opacity 0.2s ease;
+}
+.art-shiny {
+  opacity: 0;
+}
+.pokemon-card:hover .art-normal {
+  opacity: 0;
+}
+.pokemon-card:hover .art-shiny {
+  opacity: 1;
 }
 .pagination {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
   display: flex;
   justify-content: center;
-  margin-top: 16px;
+  gap: 8px;
+  padding: 12px 16px;
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  z-index: 10;
   button {
     background-color: var(--accent);
     color: var(--text-h);
     border: none;
     padding: 8px 16px;
-    margin: 0 4px;
+    min-width: 96px;
     border-radius: 4px;
     cursor: pointer;
   }
@@ -85,33 +125,71 @@
 }
 .type-badge {
   display: inline-block;
-  padding: 4px 8px;
+  padding: 1px 6px;
+  line-height: 1.4;
   border-radius: 4px;
   background-color: var(--border);
   color: var(--text-h);
-  font-size: 12px;
-  margin-right: 4px;
+  font-size: 10px;
 }
+.types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  justify-content: center;
+}
+.type-normal { background-color: var(--type-normal); color: #08060d; }
+.type-fire { background-color: var(--type-fire); color: #fff; }
+.type-water { background-color: var(--type-water); color: #fff; }
+.type-electric { background-color: var(--type-electric); color: #08060d; }
+.type-grass { background-color: var(--type-grass); color: #08060d; }
+.type-ice { background-color: var(--type-ice); color: #08060d; }
+.type-fighting { background-color: var(--type-fighting); color: #fff; }
+.type-poison { background-color: var(--type-poison); color: #fff; }
+.type-ground { background-color: var(--type-ground); color: #08060d; }
+.type-flying { background-color: var(--type-flying); color: #08060d; }
+.type-psychic { background-color: var(--type-psychic); color: #fff; }
+.type-bug { background-color: var(--type-bug); color: #08060d; }
+.type-rock { background-color: var(--type-rock); color: #fff; }
+.type-ghost { background-color: var(--type-ghost); color: #fff; }
+.type-dragon { background-color: var(--type-dragon); color: #fff; }
+.type-dark { background-color: var(--type-dark); color: #fff; }
+.type-steel { background-color: var(--type-steel); color: #08060d; }
+.type-fairy { background-color: var(--type-fairy); color: #08060d; }
+
 .type-filters .type-badge {
-  border: 1px solid var(--border);
-  background-color: transparent;
+  border: 2px solid transparent;
   cursor: pointer;
 }
 .type-filters .type-badge.active {
-  background-color: var(--accent);
-  border-color: var(--accent);
+  border-color: var(--text-h);
 }
 .search-input {
   width: 100%;
   max-width: 400px;
   padding: 8px;
-  margin-bottom: 16px;
   border: 1px solid var(--border);
   border-radius: 4px;
+}
+.search-input:focus {
+  outline: none;
+  border-color: var(--accent-border);
 }
 .type-filters {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+  justify-content: center;
+}
+.toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
   margin-bottom: 16px;
+}
+.search-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
 }

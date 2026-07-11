@@ -1,36 +1,17 @@
+import type React from "react";
 import useFilterStore from "../store/filterStore";
+import { POKEMON_TYPES } from "../constants/pokemon";
 
-const POKEMON_TYPES = [
-  "normal",
-  "fire",
-  "water",
-  "electric",
-  "grass",
-  "ice",
-  "fighting",
-  "poison",
-  "ground",
-  "flying",
-  "psychic",
-  "bug",
-  "rock",
-  "ghost",
-  "dragon",
-  "dark",
-  "steel",
-  "fairy",
-];
-
-export default function TypeFilter() {
+const TypeFilter: React.FC = () => {
   const { selectedTypes, setSelectedTypes } = useFilterStore();
 
-  function handleTypeClick(type: string) {
+  const handleTypeClick = (type: string) => {
     if (selectedTypes.includes(type)) {
       setSelectedTypes(selectedTypes.filter((t) => t !== type));
     } else {
       setSelectedTypes([...selectedTypes, type]);
     }
-  }
+  };
 
   return (
     <div className="type-filters">
@@ -49,4 +30,6 @@ export default function TypeFilter() {
       ))}
     </div>
   );
-}
+};
+
+export default TypeFilter;

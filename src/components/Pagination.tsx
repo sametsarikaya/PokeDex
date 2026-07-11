@@ -1,3 +1,5 @@
+import type React from "react";
+
 type PaginationProps = {
   offset: number;
   pageSize: number;
@@ -5,26 +7,25 @@ type PaginationProps = {
   onOffsetChange: (offset: number) => void;
 };
 
-export default function Pagination({
+const Pagination: React.FC<PaginationProps> = ({
   offset,
   pageSize,
   hasNext,
   onOffsetChange,
-}: PaginationProps) {
+}) => {
+  const handlePrevious = () => onOffsetChange(offset - pageSize);
+  const handleNext = () => onOffsetChange(offset + pageSize);
+
   return (
     <div className="pagination">
-      <button
-        onClick={() => onOffsetChange(offset - pageSize)}
-        disabled={offset <= 0}
-      >
+      <button onClick={handlePrevious} disabled={offset <= 0}>
         Previous
       </button>
-      <button
-        onClick={() => onOffsetChange(offset + pageSize)}
-        disabled={!hasNext}
-      >
+      <button onClick={handleNext} disabled={!hasNext}>
         Next
       </button>
     </div>
   );
-}
+};
+
+export default Pagination;

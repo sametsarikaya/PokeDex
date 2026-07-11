@@ -1,10 +1,18 @@
 import PokemonGrid from './components/PokemonGrid'
-import SearchAndFilter from './components/SearchAndFilter';
+import Search from './components/Search'
+import FavoritesToggle from './components/FavoritesToggle'
+import TypeFilter from './components/TypeFilter'
 import './styles/global.css'
 
 function App() {
   return <>
-  <SearchAndFilter/>
+  <div className="toolbar">
+    <div className="search-row">
+      <Search />
+      <FavoritesToggle />
+    </div>
+    <TypeFilter />
+  </div>
   <PokemonGrid />
   </>
 }

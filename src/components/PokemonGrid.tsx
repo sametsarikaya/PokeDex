@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import type React from "react";
 import { useQueries, useQuery } from "@tanstack/react-query";
 import { fetchAllPokemonNames, fetchPokemonNamesByType } from "../api/pokemon";
 import useFilterStore from "../store/filterStore";
@@ -7,13 +8,19 @@ import PokemonCard from "./PokemonCard";
 import Pagination from "./Pagination";
 import Loading from "./Loading";
 import ErrorMessage from "./ErrorMessage";
+import { PAGE_SIZE } from "../constants/pokemon";
 
-const PAGE_SIZE = 20;
-
-export default function PokemonGrid() {
+const PokemonGrid: React.FC = () => {
   const [offset, setOffset] = useState(0);
   const { search, selectedTypes, favoritesOnly } = useFilterStore();
   const favorites = useFavoriteStore((state) => state.favorites);
+
+  const filterKey = `${search}|${selectedTypes.join(",")}|${favoritesOnly}`;
+  const [prevFilterKey, setPrevFilterKey] = useState(filterKey);
+  if (filterKey !== prevFilterKey) {
+    setPrevFilterKey(filterKey);
+    setOffset(0);
+  }
 
   const { data, isLoading, isError } = useQuery({
     queryKey: ["pokemon-all-names"],
@@ -27,10 +34,6 @@ export default function PokemonGrid() {
     })),
   });
   const isTypeFilterLoading = typeQueries.some((q) => q.isLoading);
-
-  useEffect(() => {
-    setOffset(0);
-  }, [search, selectedTypes, favoritesOnly]);
 
   if (isLoading || isTypeFilterLoading) {
     return <Loading />;
@@ -72,4 +75,6 @@ export default function PokemonGrid() {
       />
     </div>
   );
-}
+};
+
+export default PokemonGrid;
