@@ -193,3 +193,158 @@
   justify-content: center;
   gap: 8px;
 }
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 20;
+}
+.modal-content {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: var(--shadow);
+}
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: none;
+  border: none;
+  font-size: 24px;
+  line-height: 1;
+  color: var(--text);
+  cursor: pointer;
+}
+.detail-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.detail-artwork {
+  width: 160px;
+  height: 160px;
+  object-fit: contain;
+}
+.shiny-toggle {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text-h);
+  padding: 4px 10px;
+  font-size: 12px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.detail-name {
+  text-transform: capitalize;
+}
+.detail-meta {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin: 16px 0;
+  font-size: 14px;
+}
+.detail-abilities {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.ability-badge {
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--border);
+  color: var(--text-h);
+  font-size: 12px;
+  text-transform: capitalize;
+}
+.detail-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+.stat-row {
+  display: grid;
+  grid-template-columns: 64px 1fr 32px;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+.stat-label {
+  text-align: left;
+  color: var(--text);
+}
+.stat-bar {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--border);
+  overflow: hidden;
+}
+.stat-bar-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 4px;
+}
+.stat-value {
+  text-align: right;
+  color: var(--text-h);
+}
+.evolution-chain {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.evolution-stage-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.evolution-arrow {
+  color: var(--text);
+  font-size: 18px;
+}
+.evolution-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.evolution-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  background: none;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  padding: 4px;
+  cursor: pointer;
+  color: var(--text-h);
+  font-size: 11px;
+  text-transform: capitalize;
+}
+.evolution-node img {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+}
+.evolution-node.active {
+  border-color: var(--accent);
+  cursor: default;
+}

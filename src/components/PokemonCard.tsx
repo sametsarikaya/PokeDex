@@ -2,6 +2,7 @@ import type React from "react";
 import { useQuery } from "@tanstack/react-query";
 import { fetchPokemonDetail } from "../api/pokemon";
 import useFavoriteStore from "../store/favoriteStore";
+import useDetailStore from "../store/detailStore";
 import Loading from "./Loading";
 import ErrorMessage from "./ErrorMessage";
 
@@ -18,8 +19,12 @@ const PokemonCard: React.FC<PokemonCardProps> = ({ name }) => {
     state.favorites.includes(name),
   );
   const toggleFavorite = useFavoriteStore((state) => state.toggleFavorite);
+  const openDetail = useDetailStore((state) => state.openDetail);
 
-  const handleFavoriteClick = () => toggleFavorite(name);
+  const handleFavoriteClick: React.MouseEventHandler<HTMLButtonElement> = (e) => {
+    e.stopPropagation();
+    toggleFavorite(name);
+  };
 
   if (isLoading) {
     return <Loading />;
@@ -29,7 +34,7 @@ const PokemonCard: React.FC<PokemonCardProps> = ({ name }) => {
   }
 
   return (
-    <div className="pokemon-card">
+    <div className="pokemon-card" onClick={() => openDetail(name)}>
       <div className="pokemon-art">
         <img
           className="art-normal"

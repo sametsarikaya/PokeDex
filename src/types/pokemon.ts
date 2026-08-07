@@ -52,3 +52,16 @@ export type PokemonDetail = {
   abilities: PokemonAbilitySlot[];
   stats: PokemonStatSlot[];
 };
+
+export type PokemonSpecies = {
+  evolution_chain: { url: string };
+};
+
+export type EvolutionChainLink = {
+  species: { name: string; url: string };
+  evolves_to: EvolutionChainLink[];
+};
+
+export type EvolutionChainResponse = {
+  chain: EvolutionChainLink;
+};
